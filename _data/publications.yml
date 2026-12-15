@@ -21,6 +21,7 @@ main:
     arXiv: "https://arxiv.org/abs/2612.22217"
     ai_use: "L1"
     image: "repulsion.png"
+    simulation: "gff-entropic-repulsion.html"
 
   - title: "The height of discrete-time critical beta-splitting trees"
     coauthors: ""
