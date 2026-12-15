@@ -15,6 +15,13 @@
 #  改完可以跑 `ruby scripts/check_coauthors.rb` 检查名字有没有写错。
 # ============================================================
 main:
+  - title: "Entropic Repulsion for the 2D Harmonic Crystal: Sharp Asymptotics for the Repulsion Height"
+    coauthors: "Maximilian Fels, Oren Louidor"
+    journal: "arxiv, 2026+"
+    arXiv: "https://arxiv.org/abs/2612.22217"
+    ai_use: "L1"
+    image: "repulsion.png"
+
   - title: "The height of discrete-time critical beta-splitting trees"
     coauthors: ""
     journal: "arxiv, 2026+"
