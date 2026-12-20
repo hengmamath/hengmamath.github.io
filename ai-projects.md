@@ -8,6 +8,6 @@ permalink: /ai-projects/
 
 ## AI-generated papers under my direction
 
-These papers were generated primarily by AI and posted on Hexagon. For my other work, see [Research]({{ '/research/' | relative_url }}).
+These papers were generated primarily by AI and posted on Hexagon. See [here]({{ '/research/' | relative_url }}) for my research work.
 
 {% include ai-papers.html %}
