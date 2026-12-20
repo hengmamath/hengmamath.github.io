@@ -1,0 +1,27 @@
+# 仅用于 AI Projects，按填写顺序显示，新论文放在最上面。
+# hexagon 填带版本的编号，自动生成详情页、PDF 和源文件链接。
+# tool 和 question 可省略。日期加引号，采用 YYYY-MM-DD 格式。
+papers:
+  - title: "On the Kneser–Poulsen Conjecture via Spherical Caps"
+    hexagon: "2612.04790v1"
+    posted: "2026-12-20"
+    tool: "ChatGPT (GPT-6.3 Astra)"
+    question: "When the centers of balls move closer together, how do the volumes of their union and intersection change?"
+
+  - title: "On the Monotonicity of the Speed of Biased Random Walks on GW Trees"
+    hexagon: "2611.00735v1"
+    posted: "2026-11-20"
+    tool: "ChatGPT (GPT-6 Astra)"
+    question: "Does a stronger bias toward the root slow down a random walk on a Galton–Watson tree without leaves?"
+
+  - title: "On the escape rate of favorite sites of planar random walks"
+    hexagon: "2610.00014v1"
+    posted: "2026-10-01"
+    tool: "Codex (GPT-5.6 Sol)"
+    question: "How fast do the most visited sites of a planar simple random walk move away from the origin?"
+
+  - title: "On the Asymptotic W₁ Cost of Two-Dimensional Semi-Discrete Matching"
+    hexagon: "2609.00144v1"
+    posted: "2026-09-30"
+    tool: "ChatGPT (5.6 Pro)"
+    question: "For a uniform sample in the unit square, what is the leading constant in the expected W₁ matching cost?"

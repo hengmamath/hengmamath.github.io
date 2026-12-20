@@ -74,7 +74,7 @@ research.md
 
 这一行负责把论文列表显示出来。
 
-### 3. 添加、删除、修改论文
+### 3. 维护 Research 论文列表
 
 论文信息分成两个文件，各管一件事：
 
@@ -206,7 +206,18 @@ ruby scripts/check_coauthors.rb
 它会列出对不上的名字（并猜测你想写的是谁）、还没登记的新人、以及暂时
 没有主页的人。
 
-### 4. 改 Teaching 页面
+### 4. 维护 AI Projects 页面
+
+页面说明在 `ai-projects.md`，论文单独放在 `_data/ai_papers.yml`。
+在 `papers:` 下方按现有格式添加新条目，最新的放在最上面。
+
+- `title` 填论文标题，`posted` 填 Hexagon 发布日期，如 `"2026-12-20"`。
+- `hexagon` 填带版本号的编号，如 `"2612.04790v1"`。标题、PDF、Source 链接自动生成。
+- `tool` 和 `question` 分别填使用的 AI 工具和一句英文研究问题，可以省略。
+
+这份列表独立于 Research。修改 Research 论文的 `ai_use` 不会将论文加入此页。
+
+### 5. 改 Teaching 页面
 
 文件：
 
@@ -216,7 +227,7 @@ teaching.md
 
 以后课程信息、讲义、作业、office hour 都可以写在这里。
 
-### 5. 改个人基本信息
+### 6. 改个人基本信息
 
 文件：
 
@@ -251,7 +262,7 @@ assets/img/
 avatar: assets/img/your_new_photo.png
 ```
 
-### 6. 添加图片、PDF、slides、simulation
+### 7. 添加图片、PDF、slides、simulation
 
 图片放这里：
 
@@ -293,7 +304,7 @@ _layouts/homepage.html
 这里控制：
 
 - 顶部导航栏
-- Home / Research / Teaching 的整体页面结构
+- Home / Research / AI Projects / Teaching 的整体页面结构
 - Home 页面左侧个人信息栏
 
 不熟悉 HTML / Liquid 时，尽量不要改这个文件。
@@ -311,7 +322,7 @@ _includes/publications.md
 - 论文标题
 - 合作者
 - journal / arXiv 信息
-- 按钮统一左对齐，顺序为 AI use / journal / simulation / slides / poster；新增论文也沿用此顺序
+- 文字链接统一左对齐，顺序为 journal / simulation / slides / poster
 
 如果只是添加论文，不要改这个文件；改 `_data/publications.yml` 就够了。
 
@@ -330,7 +341,7 @@ _sass/academic-site.scss
 - 正文文字颜色：`--text`；次要文字（作者、期刊、邮箱、导航）：`--muted`
   —— `--muted` 必须比 `--text` 浅，否则"次要"信息反而更抢眼
 - 标题深蓝色：`--accent`
-- 正文每行宽度：没有单独限制，段落铺满内容卡片。想改就改 `.content-panel`
+- 正文每行宽度：没有单独限制，段落铺满正文区域。想改就改 `.content-panel`
   的 `padding`，或 `.page-layout` / `.page-layout.no-sidebar .content-panel`
   的宽度
 - Research 页面宽度：`.page-layout.no-sidebar .content-panel`
@@ -348,15 +359,9 @@ _sass/academic-site-dark.scss
 
 ### 改字体
 
-字体文件从 Google Fonts 加载，`<link>` 写在：
-
-```text
-_layouts/homepage.html
-```
-
-的 `<head>` 里（**不要**改成在 CSS 里 `@import`，那样会多一个网络来回，
-正文要晚几百毫秒才上字体）。需要新字重时，改那行 URL 里的 `wght` 列表，
-`0,` 开头是正体、`1,` 开头是斜体。字体族名字在 `assets/css/font.css`。
+全站使用 Latin Modern Roman，正体、斜体和粗体文件及许可在 `assets/fonts/latin-modern/`。
+`assets/css/font.css` 定义字体，`_layouts/homepage.html` 预加载正体。更换字体时同步更新两处路径。
+正文为 18px，标题采用常规字重。首页用 Markdown 的 `*斜体*` 强调研究方向。
 
 ### 改侧栏的小图标
 
@@ -458,7 +463,8 @@ main:
 
 - 改首页文字：改 `index.md`
 - 改 Research 说明：改 `research.md`
-- 改论文：改 `_data/publications.yml`
+- 改 Research 论文：改 `_data/publications.yml`
+- 改 AI Projects 论文：改 `_data/ai_papers.yml`
 - 改合作者主页链接：改 `_data/coauthors.yml`（每人只写一次）
 - 改 Teaching：改 `teaching.md`
 - 改姓名、邮箱、头像、CV 链接：改 `_config.yml`

@@ -1,0 +1,11 @@
+Latin Modern Roman 10
+
+Copyright 2003, 2009 B. Jackowski and J. M. Nowacki
+(on behalf of TeX users groups).
+
+This site includes only the regular, italic and bold OpenType files
+from the Latin Modern family. These three files (version 2.004) are
+unchanged from TeX Live 2025. See GUST-FONT-LICENSE.TXT in this directory.
+
+Complete original distribution: https://ctan.org/pkg/lm
+LaTeX Project Public License: https://www.latex-project.org/lppl/lppl-1-3c/

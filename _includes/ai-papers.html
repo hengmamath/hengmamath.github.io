@@ -1,0 +1,27 @@
+<div class="publications">
+  <ol class="bibliography">
+    {% for paper in site.data.ai_papers.papers %}
+    {% assign work_id = paper.hexagon | escape %}
+    <li class="publication-item no-image">
+      <div class="publication-content">
+        <h3 class="publication-title">
+          <a href="https://hexagonmath.org/{{ work_id }}">{{ paper.title | escape | replace: '₁', '<sub>1</sub>' }}</a>
+        </h3>
+        <p class="publication-venue">
+          <time datetime="{{ paper.posted }}">{{ paper.posted | date: "%B %-d, %Y" }}</time>
+          {% if paper.tool and paper.tool != "" %}
+          <span class="ai-tool">{{ paper.tool | escape }}</span>
+          {% endif %}
+        </p>
+        {% if paper.question and paper.question != "" %}
+        <p>{{ paper.question | escape | replace: '₁', '<sub>1</sub>' }}</p>
+        {% endif %}
+        <div class="publication-links">
+          <a href="https://hexagonmath.org/pdf/{{ work_id }}" target="_blank" rel="noopener">PDF</a>
+          <a href="https://hexagonmath.org/src/{{ work_id }}/files" target="_blank" rel="noopener">Source</a>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>

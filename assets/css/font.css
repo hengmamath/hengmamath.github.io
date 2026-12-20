@@ -1,10 +1,24 @@
-/*
-  正文字体族。字号、行高、颜色统一在 _sass/academic-site.scss 里设置，
-  这里只负责选字体。
-  Google Fonts 的 <link> 在 _layouts/homepage.html 的 <head> 里，不在这里 @import
-  （@import 会多一个网络来回，正文要晚几百毫秒才上字体）。
-*/
+/* 随站点提供字体，来源和许可见 assets/fonts/latin-modern/NOTICE.txt。 */
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("../fonts/latin-modern/lmroman10-regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("../fonts/latin-modern/lmroman10-italic.otf") format("opentype");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("../fonts/latin-modern/lmroman10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
 body {
-  /* Crimson Pro 加载完成前，先用系统自带的 Georgia 顶着，避免字体跳动太大。 */
-  font-family: "Crimson Pro", Georgia, "Times New Roman", serif;
+  font-family: "Latin Modern Roman", serif;
 }

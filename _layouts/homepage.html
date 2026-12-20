@@ -26,20 +26,12 @@
       为 4 个图标下载 100KB 以上的 CSS 和字体文件。
     -->
 
-    <!--
-      字体。这里直接 <link> 到 Google Fonts，而不是在 font.css 里用 @import。
-      原因：@import 会让浏览器先下载 font.css、解析后才发现字体地址，
-      多绕一个来回，正文会晚几百毫秒才拿到字体。
-      preconnect 则提前把到 Google 字体服务器的连接握好手。
-      需要新的字重时，改下面 URL 里的 wght 列表（0,=正体 1,=斜体）。
-    -->
+    <!-- 预加载正文正体，其他字形按需加载。 -->
     {% if site.font == "Sans Serif" %}
     <link rel="stylesheet" href="{{ '/assets/css/font_sans_serif.css' | relative_url }}">
     {% else %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Ubuntu+Mono&display=swap">
-    <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}">
+    <link rel="preload" href="{{ '/assets/fonts/latin-modern/lmroman10-regular.otf' | relative_url }}" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% endif %}
 
     <!-- 主样式表。真正的自定义样式主要在 _sass/academic-site.scss。 -->
@@ -56,13 +48,14 @@
       <!-- 顶部导航栏。新增页面时，也要在这里加导航链接。 -->
       <header class="site-header">
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="{{ '/' | relative_url }}" {% if current_url == '/' %}class="active"{% endif %}>Home</a>
-          <a href="{{ '/research/' | relative_url }}" {% if current_url == '/research/' %}class="active"{% endif %}>Research</a>
-          <a href="{{ '/teaching/' | relative_url }}" {% if current_url == '/teaching/' %}class="active"{% endif %}>Teaching</a>
+          <a href="{{ '/' | relative_url }}"{% if current_url == '/' %} class="active" aria-current="page"{% endif %}>Home</a>
+          <a href="{{ '/research/' | relative_url }}"{% if current_url == '/research/' %} class="active" aria-current="page"{% endif %}>Research</a>
+          <a href="{{ '/ai-projects/' | relative_url }}"{% if current_url == '/ai-projects/' %} class="active" aria-current="page"{% endif %}>AI Projects</a>
+          <a href="{{ '/teaching/' | relative_url }}"{% if current_url == '/teaching/' %} class="active" aria-current="page"{% endif %}>Teaching</a>
         </nav>
       </header>
 
-      <!-- 页面主体。Home 有左侧个人信息栏；Research 和 Teaching 使用 no-sidebar 宽内容布局。 -->
+      <!-- 页面主体。Home 有左侧个人信息栏，其余页面使用 no-sidebar 宽内容布局。 -->
       <div class="page-layout{% unless current_url == '/' %} no-sidebar{% endunless %}">
         {% if current_url == '/' %}
         <!-- 首页左侧个人信息栏：头像、职位、单位、邮箱和个人链接。 -->
@@ -82,7 +75,8 @@
             <p><a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a></p>
             {% endif %}
             {% if site.email %}
-            <p class="profile-email">{{ site.email }}</p>
+            {% assign addresses = site.email | split: ';' %}
+            <p class="profile-email">{% for address in addresses %}{{ address | strip | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
             {% endif %}
           </div>
 
@@ -112,7 +106,7 @@
         </aside>
         {% endif %}
 
-        <!-- 右侧 / 主内容区。具体文字来自 index.md、research.md、teaching.md。 -->
+        <!-- 右侧 / 主内容区。具体文字来自对应页面的 Markdown 文件。 -->
         <main class="content-panel">
           <!-- 页面正文会被 Jekyll 插入到这里。 -->
           {{ content }}

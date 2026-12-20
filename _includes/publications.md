@@ -55,7 +55,7 @@
         <p class="publication-venue"><em>{{ link.journal }}</em></p>
 
         <!--
-          论文相关按钮。
+          论文相关链接。
           只有 publications.yml 中填写了对应字段时，按钮才会显示。
         -->
         <div class="publication-links">
@@ -66,22 +66,22 @@
 
           <!-- 期刊正式页面链接。 -->
           {% if link.journalpage %}
-          <a href="{{ link.journalpage }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">journal</a>
+          <a href="{{ link.journalpage }}" target="_blank" rel="noopener">journal</a>
           {% endif %}
 
           <!-- 交互模拟网页，默认从 assets/simulations/ 读取。 -->
           {% if simulation_url != "" %}
-          <a href="{{ simulation_url | escape }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">simulation</a>
+          <a href="{{ simulation_url | escape }}" target="_blank" rel="noopener">simulation</a>
           {% endif %}
 
           <!-- slides PDF，默认从 assets/files/ 读取。 -->
           {% if talk_url != "" %}
-          <a href="{{ talk_url | escape }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">slides</a>
+          <a href="{{ talk_url | escape }}" target="_blank" rel="noopener">slides</a>
           {% endif %}
 
           <!-- poster PDF，默认从 assets/files/ 读取。 -->
           {% if poster_url != "" %}
-          <a href="{{ poster_url | escape }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">poster</a>
+          <a href="{{ poster_url | escape }}" target="_blank" rel="noopener">poster</a>
           {% endif %}
         </div>
       </div>
