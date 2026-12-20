@@ -6,20 +6,20 @@
 
 /* 全站颜色变量。想改链接颜色、标题颜色、背景色，优先改这里。 */
 :root {
-  /* 页面背景色。 */
-  --page-bg: #fff;
+  /* 纸白底色，导航栏和正文共用。 */
+  --page-bg: #fbfaf6;
   /* 弹窗背景色。 */
   --panel-bg: #ffffff;
   /* 正文文字颜色。 */
-  --text: #202124;
+  --text: #232427;
   /* 次要文字颜色，例如邮箱、作者、期刊信息。
      必须比 --text 浅，否则"次要"信息反而比正文更抢眼。
      当前对比度约 6:1，仍高于无障碍标准 4.5:1。 */
-  --muted: #5b6470;
+  --muted: #62656a;
   /* 分隔线和边框颜色。 */
-  --border: #dfe3e6;
-  /* 深蓝色：标题、导航 active 状态、图标等使用。 */
-  --accent: #163d5c;
+  --border: #deded8;
+  /* 墨蓝色用于标题、当前导航项和图标。 */
+  --accent: #202b38;
   /* AI 标签文字使用深紫色。 */
   --ai-use-color: #633b80;
   /* 浅蓝背景：导航 hover、按钮 hover、Teaching placeholder 等使用。 */
@@ -27,9 +27,9 @@
   /* 暖色强调色，预留给以后的小标签或提示信息。 */
   --accent-warm: #8a5a18;
   /* 降低链接蓝色的饱和度，保留与正文和标题的区别。 */
-  --link: #276890;
+  --link: #35698f;
   /* 普通超链接 hover 颜色。 */
-  --link-hover: #084f78;
+  --link-hover: #1b476a;
   /* 弹窗阴影。 */
   --shadow: 0 12px 30px rgba(33, 43, 54, 0.08);
 }
@@ -135,8 +135,7 @@ header.site-header {
   width: auto;
   padding: 1rem 0;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
+  background: var(--page-bg);
   text-align: left;
 }
 

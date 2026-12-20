@@ -8,17 +8,17 @@
   /* 深色模式下的全站颜色变量。变量名和 academic-site.scss 中保持一致。 */
   :root {
     /* 页面背景色。 */
-    --page-bg: #171a1d;
+    --page-bg: #191b1f;
     /* 弹窗背景色。 */
     --panel-bg: #20252a;
     /* 正文文字颜色。 */
-    --text: #e7e9eb;
+    --text: #e3e1db;
     /* 次要文字颜色，例如作者、期刊、邮箱。 */
-    --muted: #b7c0c8;
+    --muted: #b6b6b5;
     /* 边框和分隔线颜色。 */
-    --border: #35404a;
+    --border: #373c42;
     /* 深色模式下的标题/强调色。 */
-    --accent: #8dc7e8;
+    --accent: #f2efe8;
     /* 深色背景上使用较亮的紫色。 */
     --ai-use-color: #cba6e7;
     /* 深色模式下的浅色背景块。 */
@@ -26,16 +26,11 @@
     /* 深色模式下的小标签暖色。 */
     --accent-warm: #d7b26d;
     /* 深色模式下的普通链接颜色。 */
-    --link: #80bde2;
+    --link: #94bedf;
     /* 深色模式下的普通链接 hover 颜色。 */
-    --link-hover: #8dd9ff;
+    --link-hover: #c0deef;
     /* 深色模式下不使用卡片阴影。 */
     --shadow: none;
-  }
-
-  /* 深色模式下顶部导航栏背景。 */
-  header.site-header {
-    background: rgba(23, 26, 29, 0.94);
   }
 
   /* 深色模式下加粗文字颜色。 */
