@@ -226,6 +226,20 @@ header.site-header {
   mask-composite: intersect;
 }
 
+@media (prefers-color-scheme: light) {
+  .profile-avatar .ink-portrait {
+    /* 收起顶部留白，保留松树和发梢。 */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: bottom;
+    filter: url("#ink-sky");
+    /* 左右只淡出最外侧的 3%，底部留出更长的水墨渐隐。 */
+    mask-image:
+      linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+      linear-gradient(to bottom, #000 89%, transparent);
+  }
+}
+
 /* 首页姓名。 */
 .profile-summary h1 {
   margin: 0 0 0.25rem;
