@@ -219,6 +219,11 @@ header.site-header {
   height: auto;
   margin: 0 auto;
   border-radius: 4px;
+  /* 让水墨头像的四边渐隐到页面底色。 */
+  mask-image:
+    linear-gradient(90deg, transparent, black 6%, black 94%, transparent),
+    linear-gradient(transparent, black 6%, black 94%, transparent);
+  mask-composite: intersect;
 }
 
 /* 首页姓名。 */
