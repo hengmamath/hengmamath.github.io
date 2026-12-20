@@ -7,7 +7,8 @@
 #  ai_use: 填 "No"、"L0"、"L1"、"L2"、"L3"；留空 "" 不显示按钮。
 #          No = 完全未使用 AI；L0 = 语言、语法、排版、表达或示意图，不参与数学内容。
 #  ai_use_note: 可选的一句话说明；不需要时不用添加。
-#  image: 只填文件名，默认在 assets/img/，例如 "shotgun.png"。
+#  image: 相对于 assets/img/ 的路径，例如 "thumbs/shotgun.webp"。原图和 SVG 也可直接填文件名。
+#  image_3x: 可选，给高像素密度屏幕提供更清晰的版本。普通屏和 2 倍屏使用 image。
 #  poster / talk: 只填文件名，默认在 assets/files/，例如 "shotgun_talk.pdf"。
 #  simulation: 只填文件名，默认在 assets/simulations/，例如 "beta-splitting_tree.html"。
 #              也可填子目录入口，例如 "my-model/index.html"。
@@ -20,7 +21,8 @@ main:
     journal: "arxiv, 2026+"
     arXiv: "https://arxiv.org/abs/2612.22217"
     ai_use: "L1"
-    image: "repulsion.png"
+    image: "thumbs/repulsion.webp"
+    image_3x: "thumbs/repulsion-1459.webp"
     simulation: "gff-entropic-repulsion.html"
 
   - title: "The height of discrete-time critical beta-splitting trees"
@@ -44,14 +46,15 @@ main:
     journal: "arxiv, 2026+"
     arXiv: "https://arxiv.org/abs/2608.13361"
     ai_use: "L1" 
-    image: "aging.png"
+    image: "thumbs/aging.webp"
 
   - title: "Atypical Decay Rates for Atypical Heights in Random Recursive Trees"
     coauthors: "Xinxin Chen"
     journal: "arxiv, 2026+"
     arXiv: "https://arxiv.org/abs/2604.20139"
     ai_use: "L0"
-    image: "rrt.png"
+    image: "thumbs/rrt.webp"
+    image_3x: "thumbs/rrt-1600.webp"
     talk: "rrt_talk.pdf"
 
   - title: "Minimum-Weight Path in a Sparse Erdős--Rényi Graph with Signed Weights"
@@ -59,14 +62,14 @@ main:
     journal: "arxiv, 2025+"
     arXiv: "https://arxiv.org/abs/2511.22454"
     ai_use: "L0"
-    image: "MinPath.png"
+    image: "thumbs/MinPath.webp"
 
   - title: "Left Tail of the Derivative Martingale in a Gaussian BRW in the Entire Subcritical Regime"
     coauthors: "Xinxin Chen, Yichao Huang"
     journal: "arxiv, 2025+"
     arXiv: "https://arxiv.org/abs/2508.11983"
     ai_use: "L0"
-    image: "leftDtail.png"
+    image: "thumbs/leftDtail.webp"
 
   - title: "Exponential moments of truncated branching random walk martingales"
     coauthors: "Pascal Maillard"
@@ -74,14 +77,14 @@ main:
     arXiv: "https://arxiv.org/abs/2504.20963"
     ai_use: "L0"
     journalpage: "https://doi.org/10.1214/25-EJP1406"
-    image: "expmoments.png"
+    image: "thumbs/expmoments.webp"
 
   - title: "Branching Brownian motion conditioned on large level sets"
     coauthors: "Xinxin Chen"
     journal: "arxiv, 2024+"
     arXiv: "https://arxiv.org/abs/2409.16104"
     ai_use: "L0"
-    image: "bbmls.png"
+    image: "thumbs/bbmls.webp"
     talk: "levelset_talk.pdf"
 
   - title: "Multifractal spectrum of branching random walks on free groups"
@@ -89,7 +92,7 @@ main:
     journal: "arxiv, 2024+"
     arXiv: "https://arxiv.org/abs/2409.01346"
     ai_use: "L0"
-    image: "brwgroup.png"
+    image: "thumbs/brwgroup.webp"
     talk: "brwfreegroup_talk.pdf"
 
   - title: "Branching random walk conditioned on large martingale limit"
@@ -97,7 +100,7 @@ main:
     journal: "Accepted in Ann. Inst. H. Poincaré Probab. Statist., 2024+"
     arXiv: "https://arxiv.org/abs/2408.05538"
     ai_use: "L0"
-    image: "cbrw.png"
+    image: "thumbs/cbrw.webp"
     talk: "cbrw_talk.pdf"
 
   - title: "From 0 to 3: Intermediate phases between normal and anomalous spreading of two-type branching Brownian motion"
@@ -105,7 +108,7 @@ main:
     journal: "arxiv, 2023+"
     arXiv: "https://arxiv.org/abs/2312.13595"
     ai_use: "L0"
-    image: "from023.png"
+    image: "thumbs/from023.webp"
     poster: "mbbm_poster.pdf"
     talk: "mbbm_talk.pdf"
 
@@ -114,7 +117,7 @@ main:
     journal: "Ann. Inst. H. Poincaré Probab. Statist., 2026"
     arXiv: "https://arxiv.org/abs/2305.09988"
     ai_use: "L0"
-    image: "doublejump.png"
+    image: "thumbs/doublejump.webp"
     poster: "mbbm_poster.pdf"
     talk: "mbbm_talk.pdf"
     journalpage: "https://doi.org/10.1214/24-AIHP1545"
@@ -124,7 +127,7 @@ main:
     journal: "IEEE Transactions on Information Theory, 2023"
     arXiv: "https://arxiv.org/abs/2208.09876"
     ai_use: "No"
-    image: "shotgun.png"
+    image: "thumbs/shotgun.webp"
     journalpage: "https://doi.org/10.1109/TIT.2023.3298515"
     poster: "shotgun_poster.pdf"
     talk: "shotgun_talk.pdf"

@@ -62,7 +62,14 @@
         <aside class="profile-sidebar" aria-label="Profile">
           {% if site.avatar %}
           <a class="profile-avatar" href="{{ '/' | relative_url }}">
-            <img src="{{ site.avatar | relative_url }}" alt="{{ site.title }}">
+            <img src="{{ site.avatar | relative_url }}" alt="{{ site.title }}"
+              {% if site.avatar == 'assets/img/avatar-ink.webp' %}
+              srcset="{{ '/assets/img/thumbs/avatar-ink-288.webp' | relative_url }} 288w,
+                      {{ '/assets/img/thumbs/avatar-ink-480.webp' | relative_url }} 480w,
+                      {{ site.avatar | relative_url }} 1254w"
+              sizes="(max-width: 820px) 96px, 236px"
+              width="1254" height="1254"
+              {% endif %}>
           </a>
           {% endif %}
 

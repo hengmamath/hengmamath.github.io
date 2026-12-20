@@ -19,7 +19,12 @@
       <!-- 论文图片，默认从 assets/img/ 读取。 -->
       {% if image_url != "" %}
       <div class="publication-image">
-        <img src="{{ image_url | escape }}" class="teaser" alt="{{ link.title | escape }}">
+        <img src="{{ image_url | escape }}" class="teaser" alt="{{ link.title | escape }}"
+          {% if link.image_3x and link.image_3x != "" %}
+          {% capture image_3x_url %}{% include publication-asset-url.html path=link.image_3x directory="assets/img/" %}{% endcapture %}
+          srcset="{{ image_url | escape }} 2x, {{ image_3x_url | escape }} 3x"
+          {% endif %}
+          {% unless forloop.first %}loading="lazy"{% endunless %}>
       </div>
       {% endif %}
 
