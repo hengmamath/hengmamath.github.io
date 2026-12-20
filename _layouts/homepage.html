@@ -59,10 +59,11 @@
       <div class="page-layout{% unless current_url == '/' %} no-sidebar{% endunless %}">
         {% if current_url == '/' %}
         <!-- 首页左侧个人信息栏：头像、职位、单位、邮箱和个人链接。 -->
-        <aside class="profile-sidebar" aria-label="Profile">
+        {% assign ink_avatar_path = 'assets/img/avatar-ink.webp' %}
+        <aside class="profile-sidebar{% if site.avatar == ink_avatar_path %} has-ink-portrait{% endif %}" aria-label="Profile">
           {% if site.avatar %}
           <a class="profile-avatar" href="{{ '/' | relative_url }}">
-            {% if site.avatar == 'assets/img/avatar-ink.webp' %}
+            {% if site.avatar == ink_avatar_path %}
             <!-- 只在山脊上方按蓝色通道淡去天空，保留发丝与松针之间的空隙。 -->
             <svg width="0" height="0" style="position:absolute" aria-hidden="true">
               <filter id="ink-sky" x="0" y="0" width="100%" height="100%"
@@ -76,15 +77,35 @@
                 <feComposite in="ink" in2="landscape" operator="over" result="silhouette"/>
                 <feComposite in="SourceGraphic" in2="silhouette" operator="in"/>
               </filter>
+              {% if site.auto_dark_mode %}
+              <!-- 深色底上让天空逐渐过渡到山林，单独保留面部高光。坐标对应 5:4 裁切。 -->
+              <filter id="ink-sky-dark" x="0" y="0" width="100%" height="100%"
+                      primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="0 0 0 0 0
+                                                    0 0 0 0 0
+                                                    0 0 0 0 0
+                                                    0 0 -4.5 0 3.75" result="ink"/>
+                <feFlood y=".55" height=".45"/>
+                <feGaussianBlur y="0" height="1" stdDeviation="0 .14" result="landscape"/>
+                <feFlood x=".343" y=".322" width=".19" height=".244"/>
+                <feGaussianBlur x="0" y="0" width="1" height="1" stdDeviation=".018" result="face"/>
+                <feComposite in="face" in2="landscape" operator="over" result="foreground"/>
+                <feComposite in="foreground" in2="ink" operator="over" result="silhouette"/>
+                <feComposite in="SourceGraphic" in2="silhouette" operator="in"/>
+              </filter>
+              {% endif %}
             </svg>
             {% endif %}
             <img src="{{ site.avatar | relative_url }}" alt="{{ site.title }}"
-              {% if site.avatar == 'assets/img/avatar-ink.webp' %}
+              {% if site.avatar == ink_avatar_path %}
               class="ink-portrait"
               srcset="{{ '/assets/img/thumbs/avatar-ink-288.webp' | relative_url }} 288w,
                       {{ '/assets/img/thumbs/avatar-ink-480.webp' | relative_url }} 480w,
                       {{ site.avatar | relative_url }} 1254w"
-              sizes="(max-width: 820px) 96px, 236px"
+              sizes="{% if site.auto_dark_mode %}(prefers-color-scheme: dark) and (max-width: 520px) 195px,
+                     (prefers-color-scheme: dark) and (max-width: 820px) 161px,
+                     (prefers-color-scheme: dark) 262px,{% endif %}
+                     (max-width: 820px) 96px, 236px"
               width="1254" height="1254"
               {% endif %}>
           </a>

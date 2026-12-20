@@ -7,28 +7,28 @@
 @media (prefers-color-scheme: dark) {
   /* 深色模式下的全站颜色变量。变量名和 academic-site.scss 中保持一致。 */
   :root {
-    /* 页面背景色。 */
-    --page-bg: #191b1f;
+    /* 松绿黑底色，导航栏和正文共用。 */
+    --page-bg: #14201e;
     /* 弹窗背景色。 */
-    --panel-bg: #20252a;
+    --panel-bg: #1c2b28;
     /* 正文文字颜色。 */
-    --text: #e3e1db;
+    --text: #d8deda;
     /* 次要文字颜色，例如作者、期刊、邮箱。 */
-    --muted: #b6b6b5;
+    --muted: #aebdb5;
     /* 边框和分隔线颜色。 */
-    --border: #373c42;
+    --border: #30413e;
     /* 深色模式下的标题/强调色。 */
-    --accent: #f2efe8;
+    --accent: #f2f0e5;
     /* 深色背景上使用较亮的紫色。 */
     --ai-use-color: #cba6e7;
     /* 深色模式下的浅色背景块。 */
-    --accent-soft: #263440;
+    --accent-soft: #233632;
     /* 深色模式下的小标签暖色。 */
     --accent-warm: #d7b26d;
     /* 深色模式下的普通链接颜色。 */
-    --link: #94bedf;
+    --link: #93cabc;
     /* 深色模式下的普通链接 hover 颜色。 */
-    --link-hover: #c0deef;
+    --link-hover: #bfe3d5;
     /* 深色模式下不使用卡片阴影。 */
     --shadow: none;
   }
@@ -36,5 +36,74 @@
   /* 深色模式下加粗文字颜色。 */
   strong {
     color: var(--text);
+  }
+
+  /* 发梢和松针后面留一点灰蓝色，避免暗部融入底色。 */
+  .has-ink-portrait .profile-avatar {
+    position: relative;
+    margin-bottom: 0.35rem;
+    background: radial-gradient(ellipse 46% 45% at 46% 49%,
+      #c7d0cc65 10%, #9fbbca3d 36%, #90a7b31d 60%, transparent);
+  }
+
+  .profile-avatar .ink-portrait {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: bottom;
+    filter: url("#ink-sky-dark") brightness(0.94) saturate(0.92);
+    /* 横向保留松树和楼阁，底部和四角逐渐淡入页面。 */
+    mask-image:
+      linear-gradient(to right, transparent 0.5%, rgba(0, 0, 0, 0.4) 6%,
+        rgba(0, 0, 0, 0.85) 16%, #000 31%, #000 68%,
+        rgba(0, 0, 0, 0.85) 84%, rgba(0, 0, 0, 0.4) 94%, transparent 99.5%),
+      linear-gradient(to top, transparent 3%, rgba(0, 0, 0, 0.32) 11%,
+        rgba(0, 0, 0, 0.92) 21%, #000 32%, #000 79%, transparent 99%),
+      radial-gradient(ellipse 64% 53% at 47% 44%,
+        #000 47%, rgba(0, 0, 0, 0.77) 69%, transparent);
+  }
+
+  /* 桌面上让画面上沿与右侧的 About me 对齐。 */
+  @media screen and (min-width: 821px) {
+    .has-ink-portrait {
+      margin-top: -0.55rem;
+    }
+  }
+
+  @media screen and (min-width: 521px) and (max-width: 820px) {
+    .has-ink-portrait {
+      grid-template-columns: 138px minmax(0, 1fr);
+      gap: 0.5rem 1.5rem;
+    }
+
+    .has-ink-portrait .profile-avatar {
+      width: 161px;
+      margin: 0 -11px;
+    }
+
+    .has-ink-portrait .profile-links {
+      grid-column: 2;
+      margin-left: -9px;
+    }
+  }
+
+  /* 手机上将头像居中，给下方的姓名和邮箱留出整行。 */
+  @media screen and (max-width: 520px) {
+    .has-ink-portrait {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+      padding-block: 0.5rem;
+      text-align: center;
+    }
+
+    .has-ink-portrait .profile-avatar {
+      width: 195px;
+      max-width: 100%;
+      margin: -9px auto -4px;
+    }
+
+    .has-ink-portrait .profile-links {
+      justify-content: center;
+    }
   }
 }
