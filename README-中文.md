@@ -213,6 +213,7 @@ ruby scripts/check_coauthors.rb
 
 - `title` 填论文标题，`posted` 填 Hexagon 发布日期，如 `"2026-12-20"`。
 - `hexagon` 填带版本号的编号，如 `"2612.04790v1"`。标题、PDF、Source 链接自动生成。
+- `lean` 可选，填 Lean 证明的 GitHub 仓库地址。填写后会在 PDF 和 Source 右侧显示带 GitHub 图标的 Lean 链接。
 - `tool` 和 `question` 分别填使用的 AI 工具和一句英文研究问题，可以省略。
 
 这份列表独立于 Research。修改 Research 论文的 `ai_use` 不会将论文加入此页。

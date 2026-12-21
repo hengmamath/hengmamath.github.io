@@ -449,6 +449,12 @@ header.site-header {
   font-size: 1rem;
 }
 
+.publication-links svg {
+  width: auto;
+  height: 0.9em;
+  margin-right: 0.35em;
+}
+
 /* AI 披露按钮沿用论文链接的大小；所有等级统一使用紫色。 */
 .publication-links a.btn.ai-use-button {
   flex-shrink: 0;

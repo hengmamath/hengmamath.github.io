@@ -4,6 +4,7 @@
 papers:
   - title: "On the Kneser–Poulsen Conjecture via Spherical Caps"
     hexagon: "2612.04790v1"
+    lean: "https://github.com/hengmamath/Proj_Kneser-Poulsen"
     posted: "2026-12-20"
     tool: "ChatGPT (GPT-6.3 Astra)"
     question: "Intuitively, bringing balls closer together should never increase the volume of their union. Kneser and Poulsen independently conjectured this in the 1950s. More than seventy years later, ChatGPT has proposed a proof."

@@ -17,8 +17,11 @@
         <p>{{ paper.question | escape | replace: '₁', '<sub>1</sub>' }}</p>
         {% endif %}
         <div class="publication-links">
-          <a href="https://hexagonmath.org/pdf/{{ work_id }}" target="_blank" rel="noopener">PDF</a>
-          <a href="https://hexagonmath.org/src/{{ work_id }}/files" target="_blank" rel="noopener">Source</a>
+          <a href="https://hexagonmath.org/pdf/{{ work_id }}" target="_blank" rel="noopener">{% include icon.html name="file-pdf" %}PDF</a>
+          <a href="https://hexagonmath.org/src/{{ work_id }}/files" target="_blank" rel="noopener">{% include icon.html name="tex" %}Source</a>
+          {% if paper.lean and paper.lean != "" %}
+          <a href="{{ paper.lean | escape }}" target="_blank" rel="noopener">{% include icon.html name="github" %}Lean</a>
+          {% endif %}
         </div>
       </div>
     </li>
